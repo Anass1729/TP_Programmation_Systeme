@@ -1,11 +1,15 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <string.h>
 
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash % "
 #define ERROR_MESSAGE "Command not found.\n"
 #define FORK_ERROR "Fork failed.\n"
+#define READ_ERROR "Read failed.\n"
+#define EXIT_COMMAND "exit"
+#define GOODBYE_MESSAGE "Bye bye...\n"
 #define BUFFER_SIZE 1024
 
 int main(void)
@@ -25,8 +29,15 @@ int main(void)
         bytes_read = read(STDIN_FILENO, command,
                           sizeof(command) - 1);
 
-        if (bytes_read <= 0)
+        if (bytes_read == 0)
             break;
+
+        if (bytes_read < 0)
+        {
+            write(STDERR_FILENO, READ_ERROR,
+                  sizeof(READ_ERROR) - 1);
+            return 1;
+        }
 
         command[bytes_read] = '\0';
 
@@ -35,6 +46,11 @@ int main(void)
 
         if (command[0] == '\0')
             continue;
+
+        /* Handle the built-in exit command */
+        if (strncmp(command, EXIT_COMMAND,
+                    sizeof(EXIT_COMMAND)) == 0)
+            break;
 
         pid = fork();
 
@@ -57,6 +73,9 @@ int main(void)
                   sizeof(FORK_ERROR) - 1);
         }
     }
+
+    write(STDOUT_FILENO, GOODBYE_MESSAGE,
+          sizeof(GOODBYE_MESSAGE) - 1);
 
     return 0;
 }
