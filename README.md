@@ -60,7 +60,7 @@ Ce découpage reste volontairement simple : les guillemets, les espaces protég�
 
 J'ai utilisé un outil d'IA comme aide technique au début du TP pour connecter GitHub au terminal de l'école. Mon dépôt étant privé, j'ai rencontré des difficultés d'authentification. L'IA m'a guidé pour créer et configurer une clé SSH afin de pouvoir cloner le dépôt et travailler depuis le terminal.
 
-Je m'en suis également servi comme aide pédagogique pour revoir certains concepts du cours nécessaires à la programmation du shell, notamment la création des processus, l'exécution d'un programme et la récupération de son statut. Ces explications m'ont aidé à comprendre le fonctionnement du code et à avancer dans son développement. Enfin, l'IA m'a aidé à relire et à mettre en forme ce README.
+Je m'en suis également servi comme aide pédagogique pour revoir certains concepts du cours nécessaires à la programmation du shell, notamment la création des processus, l'exécution d'un programme et la récupération de son statut. Ces explications m'ont aidé à comprendre le fonctionnement du code et à avancer dans son développement.
 
 J'ai réalisé ce TP seul. Avec le temps dont je disposais, j'ai pu avancer jusqu'à la question 6. Par manque de temps, j'ai oublié d'ajouter au README les captures d'écran des questions 5 et 6. Elles sont toujours sur le PC de l'école et ne figurent donc pas dans ce dépôt.
 
