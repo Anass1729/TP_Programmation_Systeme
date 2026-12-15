@@ -10,6 +10,8 @@ Pour commencer, j'affiche le message d'accueil puis le prompt `enseash %` avec `
 
 À cette étape, le programme affiche le prompt puis se termine : la lecture des commandes n'est pas encore implémentée.
 
+![Affichage du message d'accueil et du prompt](images/q1-accueil.png)
+
 ## 2. Lecture et exécution d'une commande
 
 J'ajoute ensuite une boucle qui permet au shell de lire plusieurs commandes à la suite. `read()` récupère les caractères saisis et les place dans le tableau `command`. J'ajoute le caractère `\0` à la fin de la chaîne et je retire le retour à la ligne lorsqu'il est présent.
@@ -18,11 +20,15 @@ Pour lancer une commande sans arrêter le shell, je sépare le travail en deux p
 
 Les premières commandes utilisées pour vérifier cette boucle sont `ls`, `pwd`, `date` et `whoami`. Une commande inconnue affiche un message d'erreur, mais ne doit pas fermer le shell.
 
+![Essais avec plusieurs commandes simples](images/q2-commandes.png)
+
 ## 3. Sortie du shell
 
 La commande `exit` est traitée directement par le shell, avant l'appel à `fork()`. Dans le code actuel, je compare le premier élément de la commande à `EXIT_COMMAND` avec `strcmp()`. Cela permet de quitter le shell lui-même, et non de lancer un processus fils supplémentaire.
 
 L'autre possibilité est d'appuyer sur `Ctrl+D` lorsque la ligne est vide. Dans ce cas, `read()` renvoie `0`, ce qui indique la fin de l'entrée. Les deux cas sortent de la boucle ; le message `Bye bye...` est ensuite affiché à un seul endroit, après la boucle.
+
+![Sortie avec exit et Ctrl+D](images/q3-sortie.png)
 
 ## 4. Affichage du code de retour ou du signal
 
@@ -31,6 +37,10 @@ L'autre possibilité est d'appuyer sur `Ctrl+D` lorsque la ligne est vide. Dans 
 La fonction `display_prompt()` prépare le prompt avec `snprintf()`, puis l'affiche avec `write()`. Le programme auxiliaire `signal_test.c` appelle `raise(SIGKILL)` afin de vérifier le cas d'une terminaison par signal.
 
 Les essais réalisés avec `true` et `false` permettent d'observer respectivement les codes de retour `0` et `1`. Avec `signal_test`, le shell affiche le numéro du signal, puis reste utilisable puisque seul le processus fils a été arrêté.
+
+![Affichage des codes de retour avec true et false](images/q4-statuts.png)
+
+![Test d'une terminaison par signal avec signal_test](images/q4-signal.png)
 
 ## 5. Mesure du temps d'exécution
 
@@ -50,4 +60,3 @@ Ce découpage reste volontairement simple : les guillemets, les espaces protég�
 
 Le fichier `enseash.c` présent dans le dépôt regroupe les fonctionnalités des questions 1 à 6 : affichage, lecture et exécution, sortie du shell, récupération du statut, mesure du temps et gestion des arguments. Les questions suivantes de l'énoncé — redirections, pipes et exécution en arrière-plan — ne sont pas encore implémentées dans cette version.
 
-À noter : le traitement actuel d'une commande introuvable se termine avec `_exit(EXIT_FAILURE)` après l'échec de `execvp()`. Il ne renvoie donc plus le code `127` utilisé dans une version précédente du programme.
