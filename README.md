@@ -56,7 +56,11 @@ Le fils utilise ensuite `execvp(argv[0], argv)`. Cette fonction reçoit le nom d
 
 Ce découpage reste volontairement simple : les guillemets, les espaces protégés, les redirections et les pipes ne sont pas encore interprétés comme dans un shell complet.
 
-## État actuel
+## Utilisation de l'IA et déroulement du TP
 
-Le fichier `enseash.c` présent dans le dépôt regroupe les fonctionnalités des questions 1 à 6 : affichage, lecture et exécution, sortie du shell, récupération du statut, mesure du temps et gestion des arguments. Les questions suivantes de l'énoncé — redirections, pipes et exécution en arrière-plan — ne sont pas encore implémentées dans cette version.
+J'ai utilisé un outil d'IA comme aide technique au début du TP pour connecter GitHub au terminal de l'école. Mon dépôt étant privé, j'ai rencontré des difficultés d'authentification. L'IA m'a guidé pour créer et configurer une clé SSH afin de pouvoir cloner le dépôt et travailler depuis le terminal.
+
+Je m'en suis également servi comme aide pédagogique pour revoir certains concepts du cours nécessaires à la programmation du shell, notamment la création des processus, l'exécution d'un programme et la récupération de son statut. Ces explications m'ont aidé à comprendre le fonctionnement du code et à avancer dans son développement. Enfin, l'IA m'a aidé à relire et à mettre en forme ce README.
+
+J'ai réalisé ce TP seul. Avec le temps dont je disposais, j'ai pu avancer jusqu'à la question 6. Par manque de temps, j'ai oublié d'ajouter au README les captures d'écran des questions 5 et 6. Elles sont toujours sur le PC de l'école et ne figurent donc pas dans ce dépôt.
 
