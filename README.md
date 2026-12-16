@@ -95,6 +95,9 @@ make clean
 
 ## Utilisation de l'IA
 
-Au début du TP, j'ai utilisé un outil d'IA pour m'aider à connecter GitHub au terminal de l'école. Mon dépôt était privé, ce qui m'a posé des difficultés ; j'ai dû configurer une clé SSH. Je m'en suis aussi servi pour revoir quelques notions du cours, surtout le fonctionnement des processus et la récupération du statut d'une commande. Après les séances, je m'en suis également servi pour mettre au propre certains éléments du dépôt et améliorer la lisibilité du code.
+Dans ce TP, j'ai utilisé l'IA pour :
+- M'aider à configurer la connexion entre GitHub et le terminal de l'école. Mon dépôt était privé au départ, j'ai donc dû configurer une clé SSH.
+- Revoir certaines notions du cours, notamment le fonctionnement des processus et la récupération du statut d'une commande.
+- M'aider à mettre en forme le README et à améliorer la lisibilité du code.
 
 J'ai réalisé le TP seul et j'ai avancé jusqu'à la question 6.
