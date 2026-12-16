@@ -1,10 +1,8 @@
 # TP de programmation système — EnseaSH
 
-Anass BEZZAZE — ENSEA 2A
+Anass BEZZAZE MGHARI — 2G2TD3TP6
 
-Le but du TP est de réaliser un petit shell en C sous Linux. Il doit lire une commande, lancer le programme correspondant et afficher des informations sur son exécution. Le travail est présenté dans l'ordre des questions de l'énoncé.
-
-Les dossiers `Q1` à `Q6` contiennent un fichier C pour chaque étape. Les anciennes versions n'ayant pas toutes été conservées pendant les séances, certains fichiers intermédiaires ont été reconstitués à partir du programme final et de la fiche de travail. Ils permettent de retrouver les fonctionnalités ajoutées, mais ne correspondent pas à des commits historiques.
+Le but de ce TP est de réaliser un petit shell en C sous Linux. Il doit lire une commande, lancer le programme correspondant et afficher des informations sur son exécution. Le dépôt présente le travail dans l'ordre des questions de l'énoncé, avec un fichier C par étape dans les dossiers `Q1` à `Q6`.
 
 ## Q1 — Message d'accueil et prompt
 
