@@ -50,7 +50,7 @@ int main(void)
         if (command[0] == '\0')
             continue;
 
-        if (strcmp(command, EXIT_COMMAND) == 0)
+        if (strncmp(command, EXIT_COMMAND, sizeof(EXIT_COMMAND)) == 0)
             break;
 
         pid = fork();
