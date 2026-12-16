@@ -60,9 +60,9 @@ Lors des essais communiqués, `ls` a par exemple affiché `exit:0|6ms`, la comma
 
 ## Q6 — Commandes avec arguments
 
-Jusqu'ici, le shell traitait toute la ligne comme un seul nom de commande. Pour pouvoir lancer une commande avec des arguments, comme `hostname -i`, je découpe la saisie avec `strtok()`. Les éléments sont placés dans le tableau `argv`, qui se termine par un pointeur `NULL`.
+Jusqu'ici, le shell traitait toute la ligne comme un seul nom de commande. Pour pouvoir lancer une commande avec des arguments, comme `hostname -i`, je découpe la saisie en repérant les espaces et les tabulations. Les éléments sont placés dans le tableau `argv`, qui se termine par un pointeur `NULL`.
 
-Le fils utilise ensuite `execvp(argv[0], argv)`. Cette fonction reçoit le nom du programme et son tableau d'arguments. Elle cherche aussi le programme dans les répertoires indiqués par `PATH`.
+Le découpage est réalisé dans une fonction dédiée, `parse_command()`. Le fils utilise ensuite `execvp(argv[0], argv)`. Cette fonction reçoit le nom du programme et son tableau d'arguments. Elle cherche aussi le programme dans les répertoires indiqués par `PATH`.
 
 Ce découpage reste simple : les guillemets, les redirections, les pipes et l'exécution en arrière-plan ne sont pas gérés dans cette version.
 
