@@ -95,6 +95,6 @@ make clean
 
 ## Utilisation de l'IA
 
-Au début du TP, j'ai utilisé un outil d'IA pour m'aider à connecter GitHub au terminal de l'école. Mon dépôt était privé, ce qui m'a posé des difficultés ; j'ai dû configurer une clé SSH. Je m'en suis aussi servi pour revoir quelques notions du cours, surtout le fonctionnement des processus et la récupération du statut d'une commande. Après les séances, je l'ai aussi utilisé pour organiser le dépôt par question et reconstituer les fichiers intermédiaires à partir de mon programme final et de ma fiche de travail. Les fichiers Q1 à Q6 sont donc présentés comme une progression reconstituée, et non comme des versions sauvegardées pendant les séances. Pour cette dernière mise au propre, l'IA m'a également aidé à restructurer le code final en fonctions, à revoir le découpage des arguments et à utiliser une comparaison bornée pour la commande `exit`.
+Au début du TP, j'ai utilisé un outil d'IA pour m'aider à connecter GitHub au terminal de l'école. Mon dépôt était privé, ce qui m'a posé des difficultés ; j'ai dû configurer une clé SSH. Je m'en suis aussi servi pour revoir quelques notions du cours, surtout le fonctionnement des processus et la récupération du statut d'une commande. Après les séances, je m'en suis également servi pour mettre au propre certains éléments du dépôt et améliorer la lisibilité du code.
 
 J'ai réalisé le TP seul et j'ai avancé jusqu'à la question 6.
