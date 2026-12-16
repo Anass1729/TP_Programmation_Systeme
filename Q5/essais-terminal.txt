@@ -1,0 +1,15 @@
+Trace communiquée pendant la séance (valeurs observées sur cette exécution) :
+
+$ gcc -Wall -Wextra enseash.c -o enseash
+$ ./enseash
+Bienvenue dans le Shell ENSEA.
+Pour quitter, tapez 'exit'.
+enseash % ls
+[contenu du dossier affiché]
+enseash [exit:0|6ms] % azerty
+Command not found.
+enseash [exit:1|0ms] % ./signal_test
+enseash [sign:9|2ms] % exit
+Bye bye...
+
+Les durées varient selon la machine et la charge du système. Cette trace est une transcription du résultat rapporté, pas une capture d'écran.
