@@ -99,4 +99,6 @@ make clean
 
 Pendant ce TP, j'ai utilisé l'IA pour m'aider à configurer GitHub depuis le terminal de l'école, notamment la connexion SSH car mon dépôt était privé au départ. Je m'en suis aussi servi pour revoir certaines notions du cours, comme le fonctionnement des processus, les codes de retour et les signaux. Pour la question 6, après avoir longtemps essayé de débloquer la situation et voyant que le temps manquait, j'ai finalement utilisé l'IA pour m'aider à avancer. J'ai ensuite repris le code et les notions utilisées pour les comprendre, et j'ai bien compris leur fonctionnement.
 
+Par manque de temps, je n'ai pas pu récupérer et ajouter au dépôt certaines captures d'écran qui sont restées sur le PC de l'école.
+
 Le TP étant prévu en binôme, je l'ai finalement réalisé seul.
