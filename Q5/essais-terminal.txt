@@ -1,4 +1,4 @@
-Trace des essais communiqués pendant la séance (valeurs observées sur cette exécution) :
+Trace des essais communiqués pendant la séance :
 
 $ gcc -Wall -Wextra enseash.c -o enseash
 $ ./enseash
@@ -10,7 +10,6 @@ README.md  enseash.c  hello.c  signal_test.c
 enseash [exit:0|6ms] % azerty
 Command not found.
 enseash [exit:1|0ms] % ./signal_test
-enseash [sign:9|2ms] % exit
-Bye bye...
+enseash [sign:9|2ms] %
 
-Les durées varient selon la machine et la charge du système. Cette trace reprend les essais utiles rapportés ; ce n'est pas une capture d'écran.
+Les durées peuvent varier selon la machine et la charge du système. Cette transcription reprend les résultats communiqués ; ce n'est pas une capture d'écran.
