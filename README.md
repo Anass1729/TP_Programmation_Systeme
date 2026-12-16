@@ -4,8 +4,6 @@ Anass BEZZAZE MGHARI — 2G2TD3TP6
 
 Le but de ce TP est de réaliser un petit shell en C sous Linux. Il doit lire une commande, lancer le programme correspondant et afficher des informations sur son exécution. Le dépôt présente le travail dans l'ordre des questions de l'énoncé, avec un fichier C par étape dans les dossiers `Q1` à `Q6`.
 
-Le dépôt présente le travail réalisé jusqu'à la question 6. Les redirections (Q7), les tubes (Q8) et l'exécution en arrière-plan (Q9) ne sont pas implémentés dans cette version.
-
 ## Q1 — Message d'accueil et prompt
 
 Pour commencer, j'affiche le message d'accueil puis le prompt `enseash %` avec `write()`. J'utilise `STDOUT_FILENO` pour écrire sur la sortie standard. Le `-1` dans `sizeof(WELCOME_MESSAGE) - 1` permet de ne pas envoyer le caractère nul `\0`, qui termine une chaîne en C.
