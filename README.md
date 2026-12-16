@@ -10,7 +10,7 @@ Le dépôt présente le travail réalisé jusqu'à la question 6. Les redirectio
 
 Pour commencer, j'affiche le message d'accueil puis le prompt `enseash %` avec `write()`. J'utilise `STDOUT_FILENO` pour écrire sur la sortie standard. Le `-1` dans `sizeof(WELCOME_MESSAGE) - 1` permet de ne pas envoyer le caractère nul `\0`, qui termine une chaîne en C.
 
-À cette étape, le prompt est seulement affiché : le programme ne lit pas encore de commande.
+À cette étape, le prompt est seulement affiché : le programme ne lit pas encore de commande. Sur la capture, le `; echo` ajouté après `./enseash` sert uniquement à passer à la ligne suivante dans le terminal, puisque le prompt ne se termine pas par un retour à la ligne.
 
 Code : [Q1/enseash_q1.c](Q1/enseash_q1.c)
 
