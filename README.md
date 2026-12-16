@@ -8,7 +8,7 @@ Le dépôt présente le travail réalisé jusqu'à la question 6. Les redirectio
 
 ## Q1 — Message d'accueil et prompt
 
-Pour commencer, j'affiche le message d'accueil puis le prompt `enseash %` avec `write()`. J'utilise `STDOUT_FILENO` pour écrire sur la sortie standard. Le `-1` dans `sizeof(MESSAGE) - 1` permet de ne pas envoyer le caractère nul `\0`, qui termine une chaîne en C.
+Pour commencer, j'affiche le message d'accueil puis le prompt `enseash %` avec `write()`. J'utilise `STDOUT_FILENO` pour écrire sur la sortie standard. Le `-1` dans `sizeof(WELCOME_MESSAGE) - 1` permet de ne pas envoyer le caractère nul `\0`, qui termine une chaîne en C.
 
 À cette étape, le prompt est seulement affiché : le programme ne lit pas encore de commande.
 
