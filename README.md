@@ -97,6 +97,6 @@ make clean
 
 ## Utilisation de l'IA
 
-J'ai utilisé un outil d'IA au début du TP pour m'aider à connecter GitHub au terminal de l'école. Mon dépôt étant privé, j'ai rencontré des difficultés pour établir la connexion et j'ai dû configurer une clé SSH. Je m'en suis également servi pour revoir certains concepts du cours dont j'avais besoin pour comprendre le fonctionnement du shell, notamment la création des processus, l'exécution d'un programme et la récupération de son statut.
+Au début du TP, j'ai utilisé un outil d'IA pour m'aider à connecter GitHub au terminal de l'école. Mon dépôt était privé, ce qui m'a posé des difficultés ; j'ai dû configurer une clé SSH. Je m'en suis aussi servi pour revoir quelques notions du cours, surtout le fonctionnement des processus et la récupération du statut d'une commande. Après le TP, je l'ai utilisé pour organiser le dépôt par question et reconstituer les fichiers intermédiaires à partir de mon programme final et de ma fiche de travail. Ces fichiers sont signalés comme des reconstructions et non comme des versions sauvegardées pendant les séances.
 
-J'ai réalisé ce TP seul et j'ai avancé jusqu'à la question 6.
+J'ai réalisé le TP seul et j'ai avancé jusqu'à la question 6.
