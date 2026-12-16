@@ -96,5 +96,3 @@ make clean
 ## Utilisation de l'IA
 
 Pendant ce TP, j'ai utilisé l'IA pour m'aider à configurer GitHub depuis le terminal de l'école, notamment la connexion SSH car mon dépôt était privé au départ. Je m'en suis aussi servi pour revoir certaines notions du cours, comme le fonctionnement des processus, les codes de retour et les signaux.
-
-Je l'ai également utilisée pour organiser le dépôt, mettre en forme le README et relire certains passages du code afin d'en améliorer la lisibilité. J'ai réalisé le TP seul et j'ai avancé jusqu'à la question 6.
