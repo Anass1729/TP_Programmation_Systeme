@@ -95,8 +95,6 @@ make clean
 
 ## Utilisation de l'IA
 
-Pendant ce TP, j'ai utilisé l'IA comme un outil d'aide pour mieux comprendre certaines notions du cours et retrouver plus facilement les commandes et fonctions à utiliser en C sous Linux. Elle m'a notamment aidé à revoir le fonctionnement des processus avec `fork()`, le lancement d'un programme avec `exec()` et l'attente de sa fin avec `waitpid()`. Je m'en suis également servi pour mieux comprendre la récupération du code de retour ou du signal qui termine un processus, la mesure du temps d'exécution et le passage d'arguments à une commande.
+Pendant ce TP, j'ai utilisé l'IA pour m'aider à configurer GitHub depuis le terminal de l'école, notamment la connexion SSH car mon dépôt était privé au départ. Je m'en suis aussi servi pour revoir certaines notions du cours, comme le fonctionnement des processus, les codes de retour et les signaux.
 
-J'ai aussi utilisé l'IA au début du TP pour configurer GitHub depuis le terminal de l'école. Mon dépôt était privé au départ, ce qui a compliqué la connexion ; j'ai dû mettre en place une clé SSH pour pouvoir synchroniser mes fichiers. Enfin, elle m'a aidé à organiser et mettre en forme le README, ainsi qu'à relire certains passages du code pour en améliorer la lisibilité, notamment le découpage en fonctions et la gestion des arguments.
-
-J'ai réalisé le TP seul et j'ai avancé jusqu'à la question 6.
+Je l'ai également utilisée pour organiser le dépôt, mettre en forme le README et relire certains passages du code afin d'en améliorer la lisibilité. J'ai réalisé le TP seul et j'ai avancé jusqu'à la question 6.
