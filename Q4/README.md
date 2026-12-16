@@ -21,6 +21,8 @@ Le fichier autonome de cette étape est [enseash_q4.c](enseash_q4.c).
 
 ## Compilation et vérification
 
+Depuis le dossier `Q4` :
+
 ```bash
 gcc -Wall -Wextra enseash_q4.c -o enseash_q4
 gcc -Wall -Wextra ../signal_test.c -o signal_test
