@@ -17,6 +17,7 @@
 #define GOODBYE_MESSAGE "Bye bye...\n"
 #define BUFFER_SIZE 1024
 #define PROMPT_SIZE 64
+#define MAX_ARGS 64
 
 /* Display information about the previous command */
 void display_prompt(int status, int has_status, long elapsed_ms)
@@ -52,9 +53,24 @@ void display_prompt(int status, int has_status, long elapsed_ms)
         write(STDOUT_FILENO, prompt, length);
 }
 
+/* Split command string into argv array */
+void parse_command(char *command, char *argv[])
+{
+    int i = 0;
+    char *token = strtok(command, " \t");
+
+    while (token != NULL && i < MAX_ARGS - 1)
+    {
+        argv[i++] = token;
+        token = strtok(NULL, " \t");
+    }
+    argv[i] = NULL;
+}
+
 int main(void)
 {
     char command[BUFFER_SIZE];
+    char *argv[MAX_ARGS];
     ssize_t bytes_read;
     pid_t pid;
     pid_t waited_pid;
@@ -92,11 +108,12 @@ int main(void)
         if (command[bytes_read - 1] == '\n')
             command[bytes_read - 1] = '\0';
 
-        if (command[0] == '\0')
+        parse_command(command, argv);
+
+        if (argv[0] == NULL)
             continue;
 
-        if (strncmp(command, EXIT_COMMAND,
-                    sizeof(EXIT_COMMAND)) == 0)
+        if (strcmp(argv[0], EXIT_COMMAND) == 0)
             break;
 
         clock_gettime(CLOCK_MONOTONIC, &start);
@@ -104,7 +121,7 @@ int main(void)
 
         if (pid == 0)
         {
-            execlp(command, command, (char *)NULL);
+            execvp(argv[0], argv);
 
             write(STDERR_FILENO, ERROR_MESSAGE,
                   sizeof(ERROR_MESSAGE) - 1);
