@@ -4,6 +4,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <errno.h>
+#include <stdlib.h>
 
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash % "
@@ -15,7 +16,7 @@
 #define GOODBYE_MESSAGE "Bye bye...\n"
 #define BUFFER_SIZE 1024
 #define PROMPT_SIZE 64
-#define COMMAND_ERROR 127
+
 
 /* Display information about the previous command */
 void display_prompt(int status, int has_status)
@@ -81,7 +82,7 @@ int main(void)
 
             write(STDERR_FILENO, READ_ERROR,
                   sizeof(READ_ERROR) - 1);
-            return 1;
+            return EXIT_FAILURE;
         }
 
         command[bytes_read] = '\0';
@@ -105,7 +106,7 @@ int main(void)
             write(STDERR_FILENO, ERROR_MESSAGE,
                   sizeof(ERROR_MESSAGE) - 1);
 
-            _exit(COMMAND_ERROR);
+            _exit(EXIT_FAILURE);
         }
         else if (pid > 0)
         {
@@ -135,5 +136,4 @@ int main(void)
     write(STDOUT_FILENO, GOODBYE_MESSAGE,
           sizeof(GOODBYE_MESSAGE) - 1);
 
-    return 0;
-}
+    return EXIT_SUCCESS;
