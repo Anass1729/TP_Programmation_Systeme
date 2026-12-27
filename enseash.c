@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <errno.h>
 #include <stdlib.h>
+#include <time.h>
 
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash % "
@@ -17,9 +18,8 @@
 #define BUFFER_SIZE 1024
 #define PROMPT_SIZE 64
 
-
 /* Display information about the previous command */
-void display_prompt(int status, int has_status)
+void display_prompt(int status, int has_status, long elapsed_ms)
 {
     char prompt[PROMPT_SIZE];
     int length;
@@ -33,14 +33,14 @@ void display_prompt(int status, int has_status)
     if (WIFEXITED(status))
     {
         length = snprintf(prompt, sizeof(prompt),
-                          "enseash [exit:%d] %% ",
-                          WEXITSTATUS(status));
+                          "enseash [exit:%d|%ldms] %% ",
+                          WEXITSTATUS(status), elapsed_ms);
     }
     else if (WIFSIGNALED(status))
     {
         length = snprintf(prompt, sizeof(prompt),
-                          "enseash [sign:%d] %% ",
-                          WTERMSIG(status));
+                          "enseash [sign:%d|%ldms] %% ",
+                          WTERMSIG(status), elapsed_ms);
     }
     else
     {
@@ -61,13 +61,15 @@ int main(void)
 
     int status = 0;
     int has_status = 0;
+    long elapsed_ms = 0;
+    struct timespec start, end;
 
     write(STDOUT_FILENO, WELCOME_MESSAGE,
           sizeof(WELCOME_MESSAGE) - 1);
 
     while (1)
     {
-        display_prompt(status, has_status);
+        display_prompt(status, has_status, elapsed_ms);
 
         bytes_read = read(STDIN_FILENO, command,
                           sizeof(command) - 1);
@@ -97,6 +99,7 @@ int main(void)
                     sizeof(EXIT_COMMAND)) == 0)
             break;
 
+        clock_gettime(CLOCK_MONOTONIC, &start);
         pid = fork();
 
         if (pid == 0)
@@ -118,7 +121,12 @@ int main(void)
             while (waited_pid == -1 && errno == EINTR);
 
             if (waited_pid == pid)
+            {
+                clock_gettime(CLOCK_MONOTONIC, &end);
+                elapsed_ms = (end.tv_sec - start.tv_sec) * 1000L
+                           + (end.tv_nsec - start.tv_nsec) / 1000000L;
                 has_status = 1;
+            }
             else
             {
                 has_status = 0;
@@ -137,3 +145,4 @@ int main(void)
           sizeof(GOODBYE_MESSAGE) - 1);
 
     return EXIT_SUCCESS;
+}
